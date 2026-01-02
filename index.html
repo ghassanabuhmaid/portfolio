@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghassan Abuhameed | UI/UX Designer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0F172A;
+  --card:#111827;
+  --text:#E5E7EB;
+  --accent:#22C55E;
+}
+body.light{
+  --bg:#F9FAFB;
+  --card:#FFFFFF;
+  --text:#111827;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:50px 20px;
+}
+
+/* ================= HEADER ================= */
+.header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  background:rgba(15,23,42,.85);
+  backdrop-filter:blur(12px);
+  padding:18px 30px;
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:60px;
+}
+
+body.light .header{
+  background:rgba(255,255,255,.9);
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav a{
+  color:var(--text);
+  text-decoration:none;
+  font-weight:600;
+  position:relative;
+}
+
+.nav a::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  right:0;
+  width:0;
+  height:2px;
+  background:var(--accent);
+  transition:.3s;
+}
+
+.nav a:hover::after{
+  width:100%;
+}
+
+.nav .cta{
+  background:var(--accent);
+  color:#022c22;
+  padding:10px 22px;
+  border-radius:999px;
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+}
+
+.controls button{
+  background:var(--card);
+  color:var(--text);
+  border:none;
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* HERO */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.hero img{
+  width:100%;
+  max-width:340px;
+  border-radius:24px;
+  box-shadow:0 30px 60px rgba(0,0,0,.4);
+}
+
+h1{
+  font-size:42px;
+  font-weight:800;
+}
+h1 span{color:var(--accent);}
+
+h2{
+  text-align: center;
+}
+
+section{
+  margin-top:100px;
+}
+
+.section-title{
+  font-size:28px;
+  margin-bottom:25px;
+}
+
+p{
+  line-height:1.9;
+  opacity:.9;
+}
+
+.card{
+  background:var(--card);
+  padding:30px;
+  border-radius:20px;
+}
+
+/* PROJECTS */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.project{
+  position:relative;
+  overflow:hidden;
+  height:260px;
+  transition:.3s;
+}
+
+.project:hover{
+  transform:translateY(-8px);
+  box-shadow:0 25px 50px rgba(0,0,0,.4);
+}
+
+.project img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+  transition:.4s;
+}
+
+.project:hover img{
+  transform:scale(1.05);
+}
+
+.project-content{
+  padding-top:10px;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-weight:700;
+  opacity:0;
+  transition:.3s;
+}
+
+.project:hover .overlay{
+  opacity:1;
+}
+
+/* CONTACT FORM */
+.contact-form{
+  max-width:600px;
+  background:var(--card);
+  padding:35px;
+  border-radius:22px;
+  margin:40px auto;
+}
+
+.form-group{
+  margin-bottom:20px;
+}
+
+.form-group label{
+  display:block;
+  margin-bottom:8px;
+  font-weight:600;
+}
+
+.form-group input,
+.form-group textarea{
+  width:100%;
+  padding:14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.1);
+  background:transparent;
+  color:var(--text);
+  outline:none;
+  transition:.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+  border-color:var(--accent);
+}
+
+.contact-form button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:16px;
+  background:var(--accent);
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.contact-form button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(34,197,94,.4);
+}
+
+/* WhatsApp */
+.whatsapp{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  width:64px;
+  height:64px;
+  background:#25D366;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+.whatsapp img{
+  width:32px;
+  height:32px;
+}
+
+/* Smooth Scroll */
+html{
+  scroll-behavior:smooth;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<header class="header">
+  <nav class="nav">
+    <a href="#who">من أنا</a>
+    <a href="#about">عني</a>
+    <a href="#work">أعمالي</a>
+    <a href="#contact" class="cta">تواصل معي</a>
+  </nav>
+
+  <div class="controls">
+    <button onclick="toggleLang()">AR / EN</button>
+    <button onclick="toggleTheme()">🌙 / ☀️</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="who">
+  <div>
+    <h1 id="name">غسان <span>أبوحميد</span></h1>
+    <p id="heroText">
+      مصمم واجهات وتجربة مستخدم (UI/UX) بخبرة أكثر من 3 سنوات،
+      أعمل مع شركات سعودية وعربية لبناء منتجات رقمية احترافية.
+    </p>
+  </div>
+  <img src="image/ghassan.jpg" alt="غسان أبوحميد">
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title" id="aboutTitle">عني</h2>
+  <div class="card">
+    <p id="aboutText">
+غسان أبوحميد | 24 عاماً … مصمم واجهات وتجربة مستخدم (UI/UX) أصنع تجارب رقمية ذكية وجذابة، لا أصنع واجهات جميلة فقط، بل أقدّم تجارب مستخدم مدروسة تترك انطباع وتحقق نتائج حقيقية. أقدّم حلول تصميم استراتيجية، مبنية على فهم المستخدم وأهداف المشروع، لتخلي منتجاتك "تحكي قصتها" وشغفي؟ تحويل الأفكار المعقدة إلى واجهات واضحة، سلسة، وملهمة تلامس جمهورك. أنا مش بس مصمم… أنا شريك في نجاح مشروعك الرقمي.
+    </p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="work">
+  <h2 class="section-title" id="projectsTitle">أعمالي</h2>
+  <div class="projects">
+    <div class="project">
+      <img src="portfoli/pay.png" alt="Payment App UI">
+      <div class="overlay">عرض المشروع</div>
+    </div>
+    <div class="project">
+      <img src="portfoli/drask.png" alt="Donation Platform UI">
+      <div class="overlay">عرض المشروع</div>
+    </div>
+    <div class="project">
+      <img src="portfoli/truvio2.png" alt="Dashboard UI">
+      <div class="overlay">عرض المشروع</div>
+    </div>
+     <div class="project">
+      <img src="portfoli/running.png" alt="Payment App UI">
+      <div class="overlay">عرض المشروع</div>
+    </div>
+     <div class="project">
+      <img src="portfoli/eddrak.png" alt="Payment App UI">
+      <div class="overlay">عرض المشروع</div>
+    </div>
+     <div class="project">
+      <img src="portfoli/sign in.png" alt="Payment App UI">
+      <div class="overlay">عرض المشروع</div>
+    </div>
+   <div class="project">
+      <img src="portfoli/login.png" alt="Payment App UI">
+      <div class="overlay">عرض المشروع</div>
+    </div>
+     <div class="project">
+      <img src="portfoli/lafka.png" alt="Payment App UI">
+      <div class="overlay">عرض المشروع</div>
+    </div>
+     <div class="project">
+      <img src="portfoli/zayton.png" alt="Payment App UI">
+      <div class="overlay">عرض المشروع</div>
+    </div>  
+  <div class="project">
+      <img src="portfoli/swipe.png" alt="Payment App UI">
+      <div class="overlay">عرض المشروع</div>
+    </div>
+     <div class="project">
+      <img src="portfoli/register.png" alt="Payment App UI">
+      <div class="overlay">عرض المشروع</div>
+    </div>
+     <div class="project">
+      <img src="portfoli/sudoku.png" alt="Payment App UI">
+      <div class="overlay">عرض المشروع</div>
+    </div> 
+  </div>
+    
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title" id="contactTitle">تواصل معي</h2>
+<form class="contact-form" id="contact-form">
+  <div class="form-group">
+    <label>الاسم</label>
+    <input type="text" name="user_name" placeholder="اسمك الكامل" required>
+  </div>
+
+  <div class="form-group">
+    <label>البريد الإلكتروني</label>
+    <input type="email" name="user_email" placeholder="example@email.com" required>
+  </div>
+
+  <div class="form-group">
+    <label>وصف المشروع</label>
+    <textarea name="message" rows="5" placeholder="احكي لي عن مشروعك باختصار..." required></textarea>
+  </div>
+
+  <button type="submit">إرسال الرسالة</button>
+</form>
+
+</section>
+
+</div>
+
+<a class="whatsapp" href="https://wa.me/970595505980" target="_blank">
+  <img src="portfoli/WhatsApp2.png" alt="WhatsApp">
+</a>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+let lang = "ar";
+
+/* العناصر */
+const name = document.getElementById("name");
+const heroText = document.getElementById("heroText");
+const aboutTitle = document.getElementById("aboutTitle");
+const aboutText = document.getElementById("aboutText");
+const projectsTitle = document.getElementById("projectsTitle");
+const contactTitle = document.getElementById("contactTitle");
+
+/* THEME */
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  if(document.body.classList.contains("light")){
+    localStorage.setItem("theme","light");
+  }else{
+    localStorage.setItem("theme","dark");
+  }
+}
+
+if(localStorage.getItem("theme")==="light"){
+  document.body.classList.add("light");
+}
+
+/* LANGUAGE */
+function toggleLang(){
+  if(lang === "ar"){
+    document.documentElement.lang = "en";
+    document.documentElement.dir = "ltr";
+
+    name.innerHTML = "Ghassan <span>Abuhmaid</span>";
+    heroText.innerText = "UI/UX Designer with 3+ years experience, working with Saudi and Arab companies.";
+    aboutTitle.innerText = "About Me";
+    aboutText.innerText = "Ghassan Abuhmaid | 24 years old … UI/UX Designer creating smart & attractive digital experiences, not just beautiful interfaces, but thoughtful UX leaving real impact. I deliver strategic design solutions, based on understanding users & project goals. Passion: turn complex ideas into clear, smooth, inspiring interfaces. I am not just a designer… I’m a partner in your digital project’s success.";
+    projectsTitle.innerText = "Projects";
+    contactTitle.innerText = "Contact Me";
+
+    lang = "en";
+  } else {
+    document.documentElement.lang = "ar";
+    document.documentElement.dir = "rtl";
+
+    name.innerHTML = "غسان <span>أبوحميد</span>";
+    heroText.innerText = "مصمم واجهات وتجربة مستخدم (UI/UX) بخبرة أكثر من 3 سنوات، أعمل مع شركات سعودية وعربية لبناء منتجات رقمية احترافية.";
+    aboutTitle.innerText = "عني";
+    aboutText.innerHTML = "غسان أبوحميد | 24 عاماً … مصمم واجهات وتجربة مستخدم (UI/UX) أصنع تجارب رقمية ذكية وجذابة، لا أصنع واجهات جميلة فقط، بل أقدّم تجارب مستخدم مدروسة تترك انطباع وتحقق نتائج حقيقية. أقدّم حلول تصميم استراتيجية، مبنية على فهم المستخدم وأهداف المشروع، لتخلي منتجاتك \"تحكي قصتها\" وشغفي؟ تحويل الأفكار المعقدة إلى واجهات واضحة، سلسة، وملهمة تلامس جمهورك. أنا مش بس مصمم… أنا شريك في نجاح مشروعك الرقمي.";
+    projectsTitle.innerText = "أعمالي";
+    contactTitle.innerText = "تواصل معي";
+
+    lang = "ar";
+  }
+}
+
+/* ================== EmailJS ================== */
+emailjs.init("uco0eYfvffA4Hx_AS"); // Public Key
+
+document.getElementById("contact-form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  emailjs.sendForm(
+    "service_h6t2499",      // Service ID
+    "template_lei7plr",     // Template ID
+    this
+  ).then(
+    function(){
+      alert("تم إرسال الرسالة بنجاح ✅");
+      document.getElementById("contact-form").reset();
+    },
+    function(error){
+      alert("حدث خطأ ❌ حاول مرة أخرى");
+      console.log(error);
+    }
+  );
+});
+</script>
+
+
+</body>
+</html>
